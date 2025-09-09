@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Jurídica - Portal Legal Profesional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header sticky -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="window.location.reload()">
+                    <span class="logo-text">ABC Jurídica</span>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Buscar definiciones, artículos, noticias..." class="search-input">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <div class="search-suggestions hidden" id="searchSuggestions"></div>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <button class="settings-btn" id="settingsBtn">⚙️</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar hidden" id="sidebar">
+        <div class="sidebar-content">
+            <h3>Categorías Jurídicas</h3>
+            <nav class="categories-nav">
+                <a href="#" class="category-item" data-category="penal">
+                    <span class="category-icon">⚖️</span>
+                    <span class="category-name">Derecho Penal</span>
+                </a>
+                <a href="#" class="category-item" data-category="civil">
+                    <span class="category-icon">🏛️</span>
+                    <span class="category-name">Derecho Civil</span>
+                </a>
+                <a href="#" class="category-item" data-category="laboral">
+                    <span class="category-icon">💼</span>
+                    <span class="category-name">Derecho Laboral</span>
+                </a>
+                <a href="#" class="category-item" data-category="administrativo">
+                    <span class="category-icon">🏢</span>
+                    <span class="category-name">Derecho Administrativo</span>
+                </a>
+                <a href="#" class="category-item" data-category="constitucional">
+                    <span class="category-icon">📜</span>
+                    <span class="category-name">Derecho Constitucional</span>
+                </a>
+                <a href="#" class="category-item" data-category="comercial">
+                    <span class="category-icon">💰</span>
+                    <span class="category-name">Derecho Comercial</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Panel de Configuraciones -->
+    <div class="settings-panel hidden" id="settingsPanel">
+        <div class="settings-content">
+            <h3>Configuraciones</h3>
+            
+            <div class="setting-group">
+                <label for="themeToggle">Tema</label>
+                <div class="theme-toggle">
+                    <input type="checkbox" id="themeToggle" class="theme-checkbox">
+                    <label for="themeToggle" class="theme-slider">
+                        <span class="theme-option">☀️</span>
+                        <span class="theme-option">🌙</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="setting-group">
+                <label for="fontSizeSlider">Tamaño de fuente: <span id="fontSizeValue">14pt</span></label>
+                <input type="range" id="fontSizeSlider" min="10" max="20" value="14" class="font-slider">
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1>Bienvenido a ABC Jurídica</h1>
+                <p>Tu fuente confiable de información legal y jurisprudencia</p>
+                <div class="hero-search">
+                    <input type="text" placeholder="¿Qué concepto legal necesitas consultar?" class="hero-search-input">
+                    <button class="hero-search-btn">Buscar</button>
+                </div>
+            </section>
+
+            <!-- Navigation Tabs -->
+            <section class="nav-tabs">
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-tab="inicio">Inicio</button>
+                    <button class="tab-btn" data-tab="definiciones">Definiciones</button>
+                    <button class="tab-btn" data-tab="noticias">Noticias</button>
+                    <button class="tab-btn" data-tab="comunidad">Comunidad</button>
+                </div>
+            </section>
+
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+                <!-- Inicio Tab -->
+                <div class="tab-content active" id="inicio">
+                    <!-- Lo más buscado -->
+                    <section class="popular-section">
+                        <h2>Lo más buscado</h2>
+                        <div class="popular-grid">
+                            <div class="popular-card">Comodato</div>
+                            <div class="popular-card">Prescripción adquisitiva</div>
+                            <div class="popular-card">Habeas Corpus</div>
+                            <div class="popular-card">Contrato de trabajo</div>
+                            <div class="popular-card">Sucesión intestada</div>
+                            <div class="popular-card">Acción de tutela</div>
+                        </div>
+                    </section>
+
+                    <!-- Sugerido para ti -->
+                    <section class="suggested-section">
+                        <h2>Sugerido para ti</h2>
+                        <div class="suggested-grid">
+                            <div class="suggested-card">
+                                <h3>Guía completa del proceso sucesorial</h3>
+                                <p class="card-type">Artículo • Derecho Civil</p>
+                            </div>
+                            <div class="suggested-card">
+                                <h3>Derechos del trabajador en Colombia</h3>
+                                <p class="card-type">Guía • Derecho Laboral</p>
+                            </div>
+                            <div class="suggested-card">
+                                <h3>Cómo interponer una acción de tutela</h3>
+                                <p class="card-type">Tutorial • Derecho Constitucional</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Definiciones Tab -->
+                <div class="tab-content" id="definiciones">
+                    <section class="definitions-section">
+                        <h2>Definiciones Jurídicas</h2>
+                        <div class="definitions-grid">
+                            <div class="definition-card">
+                                <h3>Jurisprudencia</h3>
+                                <p>Conjunto de decisiones judiciales que sirven como precedente</p>
+                                <span class="category-badge">General</span>
+                            </div>
+                            <div class="definition-card">
+                                <h3>Comodato</h3>
+                                <p>Contrato por el cual se entrega un bien para su uso gratuito</p>
+                                <span class="category-badge">Civil</span>
+                            </div>
+                            <div class="definition-card">
+                                <h3>Habeas Corpus</h3>
+                                <p>Derecho que protege la libertad individual contra arrestos arbitrarios</p>
+                                <span class="category-badge">Constitucional</span>
+                            </div>
+                            <div class="definition-card">
+                                <h3>Prescripción</h3>
+                                <p>Extinción de derechos por el transcurso del tiempo</p>
+                                <span class="category-badge">Civil</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Noticias Tab -->
+                <div class="tab-content" id="noticias">
+                    <section class="news-section">
+                        <h2>Noticias Jurídicas</h2>
+                        <div class="news-grid">
+                            <article class="news-card">
+                                <h3>Nuevo Código Procesal Civil entra en vigencia</h3>
+                                <p>Importantes cambios en los procedimientos judiciales civiles</p>
+                                <span class="news-date">1 de septiembre, 2025</span>
+                            </article>
+                            <article class="news-card">
+                                <h3>Reforma laboral: nuevos derechos para trabajadores</h3>
+                                <p>Ampliación de beneficios y protecciones laborales</p>
+                                <span class="news-date">28 de agosto, 2025</span>
+                            </article>
+                            <article class="news-card">
+                                <h3>Sentencia histórica en derecho constitucional</h3>
+                                <p>Corte Constitucional define alcance de derechos fundamentales</p>
+                                <span class="news-date">25 de agosto, 2025</span>
+                            </article>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Comunidad Tab -->
+                <div class="tab-content" id="comunidad">
+                    <section class="community-section">
+                        <h2>Preguntas de la Comunidad</h2>
+                        
+                        <div class="question-form">
+                            <h3>Hacer una pregunta</h3>
+                            <form id="questionForm">
+                                <input type="text" placeholder="Título de tu pregunta" class="form-control" required>
+                                <textarea placeholder="Describe tu consulta jurídica..." class="form-control" rows="4" required></textarea>
+                                <button type="submit" class="btn btn--primary">Publicar pregunta</button>
+                            </form>
+                        </div>
+
+                        <div class="questions-list">
+                            <div class="question-item">
+                                <h4>¿Cuál es la diferencia entre comodato y préstamo?</h4>
+                                <p>Necesito entender las diferencias legales entre estos dos contratos...</p>
+                                <div class="question-meta">
+                                    <span>Hace 2 horas</span>
+                                    <button class="comment-btn">💬 3 respuestas</button>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <h4>¿Cómo se calcula la prescripción adquisitiva?</h4>
+                                <p>Tengo dudas sobre los plazos y requisitos para la prescripción...</p>
+                                <div class="question-meta">
+                                    <span>Hace 5 horas</span>
+                                    <button class="comment-btn">💬 1 respuesta</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ABC Jurídica. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Términos de uso</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
